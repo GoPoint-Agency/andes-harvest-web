@@ -1,0 +1,284 @@
+{
+ "copia-de-productos": {
+  "sections": [
+   {
+    "text": "Seeds, Grains and Pulses",
+    "x": 282,
+    "y": 443
+   },
+   {
+    "text": "Fruits & Nuts",
+    "x": 865,
+    "y": 443
+   },
+   {
+    "text": "Oils & Flours",
+    "x": 864,
+    "y": 760
+   }
+  ],
+  "cards": [
+   {
+    "name": "Sesame Seed",
+    "href": "/sesame-seed",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_bfad6b5fc0764035a225a2e3d9e7fbc0~mv2.png/v1/fill/w_119,h_113,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_bfad6b5fc0764035a225a2e3d9e7fbc0~mv2.png",
+    "x": 181,
+    "y": 702
+   },
+   {
+    "name": "Chia Seed",
+    "href": "/chia-seed",
+    "link_text": "Read more >",
+    "img": "https://static.wixstatic.com/media/155561_3dc5a520b6e646a19faba22722ab3b1d~mv2.png/v1/fill/w_113,h_81,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/chiaseed.png",
+    "x": 326,
+    "y": 702
+   },
+   {
+    "name": "Alubia Beans",
+    "href": "/alubia-beans",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_32ced70f60a34757b1aa157e9f9d3f35~mv2.png/v1/fill/w_101,h_101,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_32ced70f60a34757b1aa157e9f9d3f35~mv2.png",
+    "x": 469,
+    "y": 707
+   },
+   {
+    "name": "Black Beans",
+    "href": "/black-beans",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_b0df50330a6f419ba045ec38cd3a7ee8~mv2.png/v1/fill/w_104,h_97,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_b0df50330a6f419ba045ec38cd3a7ee8~mv2.png",
+    "x": 612,
+    "y": 705
+   },
+   {
+    "name": "Cranberry Beans",
+    "href": "/cranberry-beans",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_37234e4d8daa482185f348529e5bd918~mv2.png/v1/fill/w_120,h_113,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_37234e4d8daa482185f348529e5bd918~mv2.png",
+    "x": 181,
+    "y": 952
+   },
+   {
+    "name": "Dark Red Kidney Beans",
+    "href": "/dark-red-kidney-beans",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_0cbf23433545436681c3daf2d5075a60~mv2.png/v1/fill/w_108,h_103,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_0cbf23433545436681c3daf2d5075a60~mv2.png",
+    "x": 323,
+    "y": 952
+   },
+   {
+    "name": "Light Red Kidney Beans",
+    "href": "/light-red-kidney-beans",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_83ef8152e7ac4d409965ec7296435eeb~mv2.png/v1/fill/w_98,h_111,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_83ef8152e7ac4d409965ec7296435eeb~mv2.png",
+    "x": 469,
+    "y": 952
+   },
+   {
+    "name": "Green Mung Beans",
+    "href": "/green-mung-beans",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_fca2594b765f4b1193a69aaff7e26f38~mv2.png/v1/fill/w_101,h_101,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_fca2594b765f4b1193a69aaff7e26f38~mv2.png",
+    "x": 609,
+    "y": 952
+   },
+   {
+    "name": "Adzuki Beans",
+    "href": "/adzuki-beans",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_cf5745873fc542ffa0fc92dd5989e817~mv2.png/v1/fill/w_110,h_108,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_cf5745873fc542ffa0fc92dd5989e817~mv2.png",
+    "x": 181,
+    "y": 1194
+   },
+   {
+    "name": "Chikpeas",
+    "href": "/chickpeas",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_b7d093af3e0f45609e0c8bee1d4c16c6~mv2.png/v1/fill/w_104,h_108,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_b7d093af3e0f45609e0c8bee1d4c16c6~mv2.png",
+    "x": 319,
+    "y": 1194
+   },
+   {
+    "name": "Popping Corn",
+    "href": "/popping-corn",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_42edae32730248d7bda330578c44d2ab~mv2.png/v1/fill/w_123,h_111,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_42edae32730248d7bda330578c44d2ab~mv2.png",
+    "x": 470,
+    "y": 1189
+   },
+   {
+    "name": "Walnuts",
+    "href": "/copia-de-nueces-1",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_7c2ff45b6e174212b89f5762123b6de3~mv2.jpg/v1/crop/x_0,y_1,w_449,h_449/fill/w_104,h_108,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/nueces.jpg",
+    "x": 835,
+    "y": 692
+   },
+   {
+    "name": "Almonds",
+    "href": "/copia-de-almendras",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_06f62081c40d40d697b254596c795215~mv2.png/v1/crop/x_0,y_18,w_500,h_432/fill/w_116,h_104,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/almond.png",
+    "x": 974,
+    "y": 692
+   },
+   {
+    "name": "Oils",
+    "href": "/chia-oil",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_93e411382d9642aca96a19aec85eb3ee~mv2.png/v1/fill/w_111,h_105,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_93e411382d9642aca96a19aec85eb3ee~mv2.png",
+    "x": 833,
+    "y": 994
+   },
+   {
+    "name": "Flour",
+    "href": "/chia-flour",
+    "link_text": "Read More >",
+    "img": "https://static.wixstatic.com/media/155561_3dff2363bff640d1bb00097a33d3331c~mv2.png/v1/fill/w_113,h_108,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_3dff2363bff640d1bb00097a33d3331c~mv2.png",
+    "x": 974,
+    "y": 994
+   }
+  ]
+ },
+ "copia-de-products-2-0": {
+  "sections": [
+   {
+    "text": "Semillas, Granos y Legumbres",
+    "x": 251,
+    "y": 433
+   },
+   {
+    "text": "Frutos secos",
+    "x": 869,
+    "y": 433
+   },
+   {
+    "text": "Aceites y Harinas",
+    "x": 838,
+    "y": 798
+   }
+  ],
+  "cards": [
+   {
+    "name": "Sésamo",
+    "href": "/semillas-de-sesamo",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_bfad6b5fc0764035a225a2e3d9e7fbc0~mv2.png/v1/fill/w_119,h_113,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_bfad6b5fc0764035a225a2e3d9e7fbc0~mv2.png",
+    "x": 185,
+    "y": 692
+   },
+   {
+    "name": "Chía",
+    "href": "/chia-negra",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_3dc5a520b6e646a19faba22722ab3b1d~mv2.png/v1/fill/w_113,h_81,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/chiaseed.png",
+    "x": 330,
+    "y": 692
+   },
+   {
+    "name": "Frijoles Alubia",
+    "href": "/frijoles-alubia",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_32ced70f60a34757b1aa157e9f9d3f35~mv2.png/v1/fill/w_101,h_101,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_32ced70f60a34757b1aa157e9f9d3f35~mv2.png",
+    "x": 473,
+    "y": 697
+   },
+   {
+    "name": "Frijoles negros",
+    "href": "/frijoles-negros",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_b0df50330a6f419ba045ec38cd3a7ee8~mv2.png/v1/fill/w_104,h_97,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_b0df50330a6f419ba045ec38cd3a7ee8~mv2.png",
+    "x": 616,
+    "y": 695
+   },
+   {
+    "name": "Frijoles Hallado",
+    "href": "/frijoles-de-arandano",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_37234e4d8daa482185f348529e5bd918~mv2.png/v1/fill/w_120,h_113,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_37234e4d8daa482185f348529e5bd918~mv2.png",
+    "x": 185,
+    "y": 990
+   },
+   {
+    "name": "Frijoles rojos oscuros",
+    "href": "/frijoles-rojos-oscuros",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_0cbf23433545436681c3daf2d5075a60~mv2.png/v1/fill/w_108,h_103,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_0cbf23433545436681c3daf2d5075a60~mv2.png",
+    "x": 327,
+    "y": 990
+   },
+   {
+    "name": "Frijoles rojos claros",
+    "href": "/frijoles-rojos-claros",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_83ef8152e7ac4d409965ec7296435eeb~mv2.png/v1/fill/w_98,h_111,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_83ef8152e7ac4d409965ec7296435eeb~mv2.png",
+    "x": 473,
+    "y": 990
+   },
+   {
+    "name": "Judías verdes",
+    "href": "/judias-verdes",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_fca2594b765f4b1193a69aaff7e26f38~mv2.png/v1/fill/w_101,h_101,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_fca2594b765f4b1193a69aaff7e26f38~mv2.png",
+    "x": 613,
+    "y": 990
+   },
+   {
+    "name": "Frijoles Adzuki",
+    "href": "/frijoles-adzuki",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_cf5745873fc542ffa0fc92dd5989e817~mv2.png/v1/fill/w_110,h_108,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_cf5745873fc542ffa0fc92dd5989e817~mv2.png",
+    "x": 185,
+    "y": 1280
+   },
+   {
+    "name": "Garbanzos",
+    "href": "/garbanzos",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_b7d093af3e0f45609e0c8bee1d4c16c6~mv2.png/v1/fill/w_104,h_108,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_b7d093af3e0f45609e0c8bee1d4c16c6~mv2.png",
+    "x": 323,
+    "y": 1256
+   },
+   {
+    "name": "Maíz Popping",
+    "href": "/maiz-popping",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_42edae32730248d7bda330578c44d2ab~mv2.png/v1/fill/w_123,h_111,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_42edae32730248d7bda330578c44d2ab~mv2.png",
+    "x": 474,
+    "y": 1275
+   },
+   {
+    "name": "Nueces",
+    "href": "/copia-de-walnuts",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_7c2ff45b6e174212b89f5762123b6de3~mv2.jpg/v1/crop/x_0,y_1,w_449,h_449/fill/w_104,h_108,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/nueces.jpg",
+    "x": 839,
+    "y": 682
+   },
+   {
+    "name": "Almendras",
+    "href": "/copia-de-almonds",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_06f62081c40d40d697b254596c795215~mv2.png/v1/crop/x_0,y_18,w_500,h_432/fill/w_116,h_104,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/almond.png",
+    "x": 978,
+    "y": 682
+   },
+   {
+    "name": "Aceites",
+    "href": "/aceitedechia",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_93e411382d9642aca96a19aec85eb3ee~mv2.png/v1/fill/w_111,h_105,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_93e411382d9642aca96a19aec85eb3ee~mv2.png",
+    "x": 837,
+    "y": 1032
+   },
+   {
+    "name": "Harinas",
+    "href": "/harina-de-chia",
+    "link_text": "Leer más >",
+    "img": "https://static.wixstatic.com/media/155561_3dff2363bff640d1bb00097a33d3331c~mv2.png/v1/fill/w_113,h_108,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/155561_3dff2363bff640d1bb00097a33d3331c~mv2.png",
+    "x": 978,
+    "y": 1032
+   }
+  ]
+ }
+}

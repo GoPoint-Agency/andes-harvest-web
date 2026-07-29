@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: Andes Harvest | Web
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: public
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800
