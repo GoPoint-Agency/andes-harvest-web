@@ -39,7 +39,14 @@ U = {
     "home_es": "/copia-de-home-2-0/", "company_es": "/copia-de-company-2-0/",
     "products_es": "/copia-de-products-2-0/", "dist_es": "/copia-de-distribution-2-0/",
     "contact_es": "/copia-de-contact-us-2-0/",
+    # Registro de clientes. Ruta nueva y corta, pedida asi por Ricardo
+    # (12-08-2026): "este formulario debe vivir en andesharvest.com/register".
+    "register": "/register/", "register_es": "/registro/",
 }
+
+# El formulario manda los datos al sistema interno; el sitio es estatico y no
+# los puede guardar solo.
+API_REGISTRO = "https://cms.andesharvest.com/api/registro-cliente"
 
 NAV = {
     "en": [("Home", U["home"], "home"), ("Company", U["company"], "company"),
@@ -587,6 +594,107 @@ def build_product(p):
     write("/" + p["slug"] + "/", page(p["title"], body, lang))
 
 
+
+# ---------------------------------------------------------------- REGISTER
+# Campos: (name, etiqueta EN, etiqueta ES, pista EN, pista ES, obligatorio)
+REG_CAMPOS = [
+    ("empresa", "Company name", "Nombre de la empresa",
+     "As you would like it to appear on our documents.",
+     "Como quieres que aparezca en nuestros documentos.", True),
+    ("razon_social", "Registered legal name", "Razón social",
+     "The full name on your incorporation documents, if different from above.",
+     "El nombre completo de la escritura, si es distinto del anterior.", False),
+    ("vat_tax_id", "Tax ID / VAT number", "Identificación fiscal",
+     "VAT, EIN, TRN, RFC, ABN, RUT — whichever applies in your country.",
+     "VAT, EIN, TRN, RFC, ABN, RUT — el que corresponda en tu país.", False),
+    ("direccion", "Registered address", "Dirección", "Street and number.", "Calle y número.", False),
+]
+REG_COLS = [
+    ("ciudad", "City", "Ciudad"),
+    ("codigo_postal", "Postal code", "Código postal"),
+    ("pais", "Country", "País"),
+]
+REG_CONTACTO = [
+    ("contacto", "Your name", "Tu nombre", "text"),
+    ("email", "Your email", "Tu correo", "email"),
+    ("telefono", "Phone", "Teléfono", "text"),
+]
+
+
+def build_register(lang):
+    en = lang == "en"
+
+    def campo(name, lbl, hint, tipo="text", req=False):
+        estrella = ' <span class="req">*</span>' if req else ""
+        pista = f'<span class="hint">{hint}</span>' if hint else ""
+        return (f'      <label><span class="lbl">{lbl}{estrella}</span>'
+                f'<input type="{tipo}" name="{name}"{" required" if req else ""}>{pista}</label>')
+
+    filas = [campo(n, (le if en else ls), (he if en else hs), "text", req)
+             for n, le, ls, he, hs, req in REG_CAMPOS]
+
+    cols = "\n".join(f'        <label><span class="lbl">{le if en else ls}</span>'
+                      f'<input type="text" name="{n}"></label>' for n, le, ls in REG_COLS)
+    filas.append(f'      <div class="cols">\n{cols}\n      </div>')
+
+    filas += [campo(n, (le if en else ls), "", tipo) for n, le, ls, tipo in REG_CONTACTO]
+
+    notas_lbl = "Anything we should know" if en else "Algo que debamos saber"
+    notas_hint = ("Optional. For example, if invoices go to a different company."
+                  if en else "Opcional. Por ejemplo, si las facturas van a otra empresa.")
+    filas.append(f'      <label><span class="lbl">{notas_lbl}</span>'
+                 f'<textarea name="notas"></textarea><span class="hint">{notas_hint}</span></label>')
+
+    captcha_lbl = ("To confirm you are not a robot" if en
+                   else "Para confirmar que no eres un robot")
+    intro = ("Are you already working with us, or would you like to? Send us your company "
+             "details and we will keep our records up to date. We use them only to issue "
+             "your invoices and shipping documents."
+             if en else
+             "¿Ya trabajas con nosotros o te gustaría hacerlo? Envíanos los datos de tu "
+             "empresa y mantendremos nuestros registros al día. Los usamos solo para emitir "
+             "tus facturas y documentos de embarque.")
+    gracias_t = "Thank you — we have your details." if en else "Gracias, recibimos tus datos."
+    gracias_p = ("Our team will review them and update our records. You do not need to do "
+                 "anything else." if en else
+                 "Nuestro equipo los va a revisar y actualizar nuestros registros. No tienes "
+                 "que hacer nada más.")
+    titulo = "Customer registration" if en else "Registro de clientes"
+
+    body = f'''{header(lang, None, U["register"], U["register_es"])}
+<section class="contact-section">
+  <div class="container">
+    <h2 class="contact-title">{titulo}</h2>
+    <p class="contact-title light" style="font-size:17px;margin-bottom:28px">{intro}</p>
+
+    <div class="register-done">
+      <h3 class="contact-title" style="font-size:22px">{gracias_t}</h3>
+      <p class="contact-title light" style="font-size:16px">{gracias_p}</p>
+    </div>
+
+    <form class="register-form" data-api="{API_REGISTRO}" data-lang="{lang}" novalidate>
+      <p class="aviso"></p>
+{chr(10).join(filas)}
+      <label class="hp"><span>Do not fill this in</span><input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="captcha">
+        <span class="lbl">{captcha_lbl}: <span class="captcha-pregunta">…</span></span>
+        <input type="text" name="captcha_respuesta" inputmode="numeric" autocomplete="off" required>
+        <input type="hidden" name="captcha_token">
+      </div>
+      <div class="send-row"><button type="submit">{"Send" if en else "Enviar"}</button></div>
+    </form>
+  </div>
+</section>
+{footer(lang)}
+<script src="/assets/js/register.js"></script>'''
+
+    title = ("Customer registration | andesharvest" if en
+             else "Registro de clientes | andesharvest")
+    desc = ("Send us your company details so we can keep our records up to date."
+            if en else "Envíanos los datos de tu empresa para mantener nuestros registros al día.")
+    write(U["register"] if en else U["register_es"], page(title, body, lang, desc))
+
+
 # ---------------------------------------------------------------- main
 if __name__ == "__main__":
     for lang in ("en", "es"):
@@ -595,5 +703,6 @@ if __name__ == "__main__":
         build_products(lang)
         build_dist(lang)
         build_contact(lang)
+        build_register(lang)
     build_product_pages()
     print("Listo.")

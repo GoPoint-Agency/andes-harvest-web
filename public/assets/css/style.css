@@ -114,6 +114,45 @@ a { color: inherit; }
 }
 .contact-form button:hover { opacity: .9; }
 
+/* ---------- Registro de clientes (/register) ---------- */
+/* Hereda el aspecto del formulario de contacto pero con clase propia: el
+   contact-form lleva enganchado el envio por correo de form.js, y este manda
+   los datos al sistema interno. */
+.register-form { width: 560px; max-width: 100%; margin: 0 auto; }
+.register-form input, .register-form select, .register-form textarea {
+  width: 100%; border: 1px solid #BCBCBC; background: #fff; font-family: var(--font-body);
+  font-weight: 300; font-size: 15px; color: #333; padding: 10px 12px; margin-bottom: 4px;
+  border-radius: 0; -webkit-appearance: none;
+}
+.register-form textarea { height: 96px; resize: vertical; }
+.register-form ::placeholder { color: #A5A5A5; opacity: 1; }
+.register-form label { display: block; margin-bottom: 14px; }
+.register-form .lbl { display: block; font-size: 14px; font-weight: 400; color: #333; margin-bottom: 4px; }
+.register-form .hint { display: block; font-size: 13px; font-weight: 300; color: #8A8A8A; }
+.register-form .req { color: var(--green-bright); }
+.register-form .cols { display: flex; gap: 14px; flex-wrap: wrap; }
+.register-form .cols > label { flex: 1 1 160px; }
+.register-form .send-row { text-align: right; margin-top: 6px; }
+.register-form button {
+  background: var(--green-bright); color: #fff; border: 0; font-family: var(--font-body);
+  font-weight: 300; font-size: 20px; padding: 6px 18px; cursor: pointer;
+}
+.register-form button:hover { opacity: .9; }
+.register-form button[disabled] { opacity: .5; cursor: default; }
+.register-form .aviso { font-size: 15px; font-weight: 300; margin-bottom: 14px; }
+.register-form .aviso.error { color: #C4321F; }
+.register-form .captcha { background: var(--bg-gray); padding: 14px 16px; margin-bottom: 14px; }
+.register-form .captcha .lbl { font-weight: 400; }
+.register-form .captcha input { width: 120px; margin-bottom: 0; }
+/* La trampa para robots: invisible para una persona, pero no con display:none,
+   que algunos bots detectan y saltean. */
+.register-form .hp {
+  position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;
+}
+.register-done { display: none; }
+.register-done.show { display: block; }
+.register-form.hide { display: none; }
+
 /* ---------- Footer ---------- */
 .site-footer { background: var(--bg-footer); padding: 48px 0 110px; }
 .footer-cols { display: flex; gap: 44px; flex-wrap: wrap; }
