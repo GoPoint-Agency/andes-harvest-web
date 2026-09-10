@@ -126,6 +126,28 @@ CHECK = "74d60612a38b"
 
 
 # ---------------------------------------------------------------- partials
+# Los tamanos del logotipo que se dejan preparados. El navegador elige el que
+# le sirve segun la pantalla (`srcset`).
+LOGO_ANCHOS = (343, 686, 1030)
+
+
+def logo_img():
+    """El logotipo del encabezado, en varios tamanos.
+
+    Ricardo, 10-09-2026: *"el logo de andes harvest se ve pixeleado"*. El
+    archivo mide 2.685 px de ancho y se muestra a 343: el navegador tenia que
+    achicarlo ocho veces, y para eso usa un filtro rapido que deja los trazos
+    finos de "ANDES" quebrados y las diagonales escalonadas.
+
+    La solucion no es mas resolucion sino MENOS: se dejan hechas tres copias
+    (1x, 2x y 3x) reducidas aca con un filtro bueno, y el navegador toma la que
+    le corresponde sin tener que reescalar casi nada.
+    """
+    jgo = ", ".join(f"/assets/img/logo-{w}.png {w}w" for w in LOGO_ANCHOS)
+    return (f'<img src="/assets/img/logo-{LOGO_ANCHOS[1]}.png" srcset="{jgo}" '
+            f'sizes="(max-width: 700px) 78vw, 343px" alt="Andes Harvest">')
+
+
 def header(lang, active, en_url=None, es_url=None):
     en_url = en_url or U["home"]
     es_url = es_url or U["home_es"]
@@ -144,7 +166,7 @@ def header(lang, active, en_url=None, es_url=None):
     return f'''<header class="site-header">
   <div class="lang-bar"><a href="{en_url}"{en_cls}>ENGLISH</a><span class="sep">I</span><a href="{es_url}"{es_cls}>ESPAÑOL</a></div>
   <div class="header-row">
-    <a class="logo" href="{home_url}"><img src="{I(LOGO)}" alt="Andes Harvest"></a>
+    <a class="logo" href="{home_url}">{logo_img()}</a>
     <nav class="main-nav">
 {chr(10).join(items)}
     </nav>
@@ -302,7 +324,18 @@ def escribir_iconos():
     cuadro.resize((64, 64), Image.LANCZOS).save(destino)
     cuadro.resize((180, 180), Image.LANCZOS).save(
         os.path.join(PUB, "apple-touch-icon.png"))
-    print("✓ favicon.png y apple-touch-icon.png")
+
+    # Las copias del logotipo para el encabezado (ver `logo_img`). PNG con
+    # paleta: son cuatro colores planos y pesa menos que un JPEG, sin perder
+    # el filo de las letras.
+    for ancho in LOGO_ANCHOS:
+        alto = round(lh * ancho / lw)
+        (logo.resize((ancho, alto), Image.LANCZOS)
+             .convert("P", palette=Image.ADAPTIVE, colors=128)
+             .save(os.path.join(PUB, "assets", "img", f"logo-{ancho}.png"),
+                   optimize=True))
+    print("✓ favicon.png, apple-touch-icon.png y el logotipo en %d tamaños"
+          % len(LOGO_ANCHOS))
 
 
 def escribir_sitemap():
