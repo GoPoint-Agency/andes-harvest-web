@@ -2,7 +2,7 @@
  {
   "slug": "sesame-seed",
   "lang": "en",
-  "title": "Sesame seed | andesharvest",
+  "title": "Sesame Seed",
   "sections": [
    {
     "heading": "General Description",
@@ -54,7 +54,7 @@
  {
   "slug": "chia-seed",
   "lang": "en",
-  "title": "Chia seed | andesharvest",
+  "title": "Chia Seed",
   "sections": [
    {
     "heading": "General Description",
@@ -99,13 +99,13 @@
     "active": true
    }
   ],
-  "banner": "/assets/img/chiaok.png",
+  "banner": "/assets/img/chiaok.jpg",
   "banner_cap": "Chia seed"
  },
  {
   "slug": "alubia-beans",
   "lang": "en",
-  "title": "Alubia Beans | andesharvest",
+  "title": "Alubia Beans",
   "sections": [
    {
     "heading": "General Description",
@@ -192,7 +192,7 @@
  {
   "slug": "black-beans",
   "lang": "en",
-  "title": "Black Beans | andesharvest",
+  "title": "Black Beans",
   "sections": [
    {
     "heading": "General Description",
@@ -266,7 +266,7 @@
  {
   "slug": "cranberry-beans",
   "lang": "en",
-  "title": "Cranberry Beans | andesharvest",
+  "title": "Cranberry Beans",
   "sections": [
    {
     "heading": "General Description",
@@ -340,7 +340,7 @@
  {
   "slug": "dark-red-kidney-beans",
   "lang": "en",
-  "title": "Dark Red Kidney Beans | andesharvest",
+  "title": "Dark Red Kidney Beans",
   "sections": [
    {
     "heading": "General Description",
@@ -414,7 +414,7 @@
  {
   "slug": "light-red-kidney-beans",
   "lang": "en",
-  "title": "Light Red Kidney Beans | andesharvest",
+  "title": "Light Red Kidney Beans",
   "sections": [
    {
     "heading": "General Description",
@@ -488,7 +488,7 @@
  {
   "slug": "green-mung-beans",
   "lang": "en",
-  "title": "Green Mung Beans | andesharvest",
+  "title": "Green Mung Beans",
   "sections": [
    {
     "heading": "General Description",
@@ -575,7 +575,7 @@
  {
   "slug": "adzuki-beans",
   "lang": "en",
-  "title": "Adzuki Beans | andesharvest",
+  "title": "Adzuki Beans",
   "sections": [
    {
     "heading": "General Description",
@@ -649,7 +649,7 @@
  {
   "slug": "chickpeas",
   "lang": "en",
-  "title": "Chickpeas | andesharvest",
+  "title": "Chickpeas",
   "sections": [
    {
     "heading": "General Description",
@@ -723,7 +723,7 @@
  {
   "slug": "popping-corn",
   "lang": "en",
-  "title": "Popping Corn | andesharvest",
+  "title": "Popping Corn",
   "sections": [
    {
     "heading": "General Description",
@@ -787,7 +787,7 @@
  {
   "slug": "copia-de-nueces-1",
   "lang": "en",
-  "title": "Walnuts | andesharvest",
+  "title": "Walnuts",
   "sections": [
    {
     "heading": "General Description",
@@ -879,13 +879,13 @@
     "active": true
    }
   ],
-  "banner": "/assets/img/nueces.png",
+  "banner": "/assets/img/nueces-foto.jpg",
   "banner_cap": "Walnuts"
  },
  {
   "slug": "copia-de-almendras",
   "lang": "en",
-  "title": "Almonds | andesharvest",
+  "title": "Almonds",
   "sections": [
    {
     "heading": "General Description",
@@ -923,7 +923,7 @@
     ],
     "imgs": [
      {
-      "src": "/assets/img/ALmondsvarieties.png",
+      "src": "/assets/img/ALmondsvarieties.jpg",
       "w": 600
      }
     ]
@@ -945,13 +945,13 @@
     "active": true
    }
   ],
-  "banner": "/assets/img/almonds-backgrounds.png",
+  "banner": "/assets/img/almonds-backgrounds.jpg",
   "banner_cap": "Almonds"
  },
  {
   "slug": "chia-oil",
   "lang": "en",
-  "title": "Chia Oil | andesharvest",
+  "title": "Chia Oil",
   "sections": [
    {
     "heading": "General Description",
@@ -994,13 +994,13 @@
     "active": false
    }
   ],
-  "banner": "/assets/img/155561_facaad2b79f24558b40f47d2349609bc.png",
+  "banner": "/assets/img/155561_facaad2b79f24558b40f47d2349609bc.jpg",
   "banner_cap": "Chia Oil"
  },
  {
   "slug": "chia-flour",
   "lang": "en",
-  "title": "Chia Flour | andesharvest",
+  "title": "Chia Flour",
   "sections": [
    {
     "heading": "General Description",
@@ -1044,7 +1044,7 @@
  {
   "slug": "sesame-seed-more-info",
   "lang": "en",
-  "title": "Sesame seed more info | andesharvest",
+  "title": "Sesame Seed — more information",
   "sections": [
    {
     "heading": "General Description",
@@ -1138,7 +1138,7 @@
  {
   "slug": "alubia-beans-more-info",
   "lang": "en",
-  "title": "Alubia beans more info | andesharvest",
+  "title": "Alubia Beans — more information",
   "sections": [
    {
     "heading": "General Description",
@@ -1264,7 +1264,7 @@
  {
   "slug": "green-mung-beans-more-info",
   "lang": "en",
-  "title": "Green Mung Beans more info | andesharvest",
+  "title": "Green Mung Beans — more information",
   "sections": [
    {
     "heading": "General Description",
@@ -1399,7 +1399,7 @@
  {
   "slug": "popping-corn-read-more",
   "lang": "en",
-  "title": "Popping Corn read more | andesharvest",
+  "title": "Popping Corn — more information",
   "sections": [
    {
     "heading": "General Description",
@@ -1484,7 +1484,7 @@
  {
   "slug": "copia-de-toasted-sesame-seed-oil",
   "lang": "en",
-  "title": "Sesame Seed Oil | andesharvest",
+  "title": "Sesame Seed Oil",
   "sections": [
    {
     "heading": "General Description",
@@ -1527,13 +1527,13 @@
     "active": true
    }
   ],
-  "banner": "/assets/img/oilsesame.png",
+  "banner": "/assets/img/oilsesame.jpg",
   "banner_cap": "Sesame Seed Oil"
  },
  {
   "slug": "copia-de-chia-oil",
   "lang": "en",
-  "title": "Toasted Sesame Seed Oil | andesharvest",
+  "title": "Toasted Sesame Seed Oil",
   "sections": [
    {
     "heading": "General Description",
@@ -1576,13 +1576,13 @@
     "active": false
    }
   ],
-  "banner": "/assets/img/oilsesame.png",
+  "banner": "/assets/img/oilsesame.jpg",
   "banner_cap": "Toasted Sesame Seed Oil"
  },
  {
   "slug": "copia-de-chia-flour",
   "lang": "en",
-  "title": "Sesame Seed Flour  | andesharvest",
+  "title": "Sesame Seed Flour",
   "sections": [
    {
     "heading": "General Description",
@@ -1620,13 +1620,13 @@
     "active": true
    }
   ],
-  "banner": "/assets/img/flour_sesame.png",
+  "banner": "/assets/img/flour_sesame.jpg",
   "banner_cap": "Sesame Seed Flour"
  },
  {
   "slug": "semillas-de-sesamo",
   "lang": "es",
-  "title": "Semillas de sesamo | andesharvest",
+  "title": "Semillas de sésamo",
   "sections": [
    {
     "heading": "Descripción general",
@@ -1672,7 +1672,7 @@
  {
   "slug": "chia-negra",
   "lang": "es",
-  "title": "Chia negra | andesharvest",
+  "title": "Chía negra",
   "sections": [
    {
     "heading": "Descripción general",
@@ -1718,7 +1718,7 @@
  {
   "slug": "frijoles-alubia",
   "lang": "es",
-  "title": "Frijoles Alubia | andesharvest",
+  "title": "Frijoles alubia",
   "sections": [
    {
     "heading": "Descripción general",
@@ -1811,7 +1811,7 @@
  {
   "slug": "frijoles-negros",
   "lang": "es",
-  "title": "frijoles negros | andesharvest",
+  "title": "Frijoles negros",
   "sections": [
    {
     "heading": "Descripción general",
@@ -1897,7 +1897,7 @@
  {
   "slug": "frijoles-de-arandano",
   "lang": "es",
-  "title": "Frijoles Hallado | andesharvest",
+  "title": "Frijoles de arándano",
   "sections": [
    {
     "heading": "Descripción General",
@@ -1983,7 +1983,7 @@
  {
   "slug": "frijoles-rojos-oscuros",
   "lang": "es",
-  "title": "Frijoles rojos oscuros | andesharvest",
+  "title": "Frijoles rojos oscuros",
   "sections": [
    {
     "heading": "Descripción general",
@@ -2070,7 +2070,7 @@
  {
   "slug": "frijoles-rojos-claros",
   "lang": "es",
-  "title": "Frijoles rojos claros | andesharvest",
+  "title": "Frijoles rojos claros",
   "sections": [
    {
     "heading": "Descripción general",
@@ -2156,7 +2156,7 @@
  {
   "slug": "judias-verdes",
   "lang": "es",
-  "title": "Judias verdes | andesharvest",
+  "title": "Judías verdes (mung)",
   "sections": [
    {
     "heading": "Descripción general",
@@ -2238,7 +2238,7 @@
  {
   "slug": "frijoles-adzuki",
   "lang": "es",
-  "title": "Frijoles adzuki | andesharvest",
+  "title": "Frijoles adzuki",
   "sections": [
    {
     "heading": "Descripción general",
@@ -2324,7 +2324,7 @@
  {
   "slug": "garbanzos",
   "lang": "es",
-  "title": "Garbanzos | andesharvest",
+  "title": "Garbanzos",
   "sections": [
    {
     "heading": "Descripción general",
@@ -2398,7 +2398,7 @@
  {
   "slug": "maiz-popping",
   "lang": "es",
-  "title": "Maíz Popping corn  | andesharvest",
+  "title": "Maíz popping",
   "sections": [
    {
     "heading": "Descripción General",
@@ -2444,7 +2444,7 @@
  {
   "slug": "copia-de-walnuts",
   "lang": "es",
-  "title": "Nueces | andesharvest",
+  "title": "Nueces",
   "sections": [
    {
     "heading": "Descripción general",
@@ -2520,13 +2520,13 @@
     "active": true
    }
   ],
-  "banner": "/assets/img/nueces.png",
+  "banner": "/assets/img/nueces-foto.jpg",
   "banner_cap": "Nueces"
  },
  {
   "slug": "copia-de-almonds",
   "lang": "es",
-  "title": "Almendras | andesharvest",
+  "title": "Almendras",
   "sections": [
    {
     "heading": "Descripción general",
@@ -2563,7 +2563,7 @@
     ],
     "imgs": [
      {
-      "src": "/assets/img/ALmondsvarieties.png",
+      "src": "/assets/img/ALmondsvarieties.jpg",
       "w": 600
      }
     ]
@@ -2578,13 +2578,13 @@
     "active": true
    }
   ],
-  "banner": "/assets/img/almonds-backgrounds.png",
+  "banner": "/assets/img/almonds-backgrounds.jpg",
   "banner_cap": "Almendras"
  },
  {
   "slug": "aceitedechia",
   "lang": "es",
-  "title": "Aceite de chia | andesharvest",
+  "title": "Aceite de chía",
   "sections": [
    {
     "heading": "Descripción General",
@@ -2629,13 +2629,13 @@
     "active": true
    }
   ],
-  "banner": "/assets/img/155561_facaad2b79f24558b40f47d2349609bc.png",
+  "banner": "/assets/img/155561_facaad2b79f24558b40f47d2349609bc.jpg",
   "banner_cap": "Aceite de Chía"
  },
  {
   "slug": "harina-de-chia",
   "lang": "es",
-  "title": "Harina de chia | andesharvest",
+  "title": "Harina de chía",
   "sections": [
    {
     "heading": "Descripción general",
@@ -2686,7 +2686,7 @@
  {
   "slug": "chia-negra-mas",
   "lang": "es",
-  "title": "Chia negra leer más | andesharvest",
+  "title": "Chía negra — más información",
   "sections": [
    {
     "heading": "Descripción general",
@@ -2856,7 +2856,7 @@
  {
   "slug": "frijoles-alubia-mas",
   "lang": "es",
-  "title": "Frijoles alubia more | andesharvest",
+  "title": "Frijoles alubia — más información",
   "sections": [
    {
     "heading": "Descripción general",
@@ -3051,7 +3051,7 @@
  {
   "slug": "judias-verdes-mas",
   "lang": "es",
-  "title": "Leer más judias verdes | andesharvest",
+  "title": "Judías verdes — más información",
   "sections": [
    {
     "heading": "Descripción general",
@@ -3263,7 +3263,7 @@
  {
   "slug": "popping-mas",
   "lang": "es",
-  "title": "leer más maíz popping corn  | andesharvest",
+  "title": "Maíz popping — más información",
   "sections": [
    {
     "heading": "Descripción General",

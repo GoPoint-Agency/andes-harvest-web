@@ -7,6 +7,7 @@ en data/ (contenido extraído del sitio Wix original).
 """
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(ROOT, "public")
@@ -48,11 +49,70 @@ U = {
 # los puede guardar solo.
 API_REGISTRO = "https://cms.andesharvest.com/api/registro-cliente"
 
+# Direccion canonica del sitio. Va en el <link rel="canonical"> y en las
+# etiquetas para compartir, que necesitan URLs absolutas (una ruta relativa
+# no le sirve a WhatsApp ni a LinkedIn).
+SITIO = "https://www.andesharvest.com"
+
+# Como se escribe la marca en los titulos del navegador y del buscador.
+MARCA = "Andes Harvest"
+
+# Que ficha de producto es la MISMA en el otro idioma. Con esto Google
+# entiende que la version inglesa y la espanola no son dos paginas repetidas.
+# Las que no tienen pareja (por ejemplo "Chia negra - mas informacion", que no
+# existe en ingles) quedan fuera a proposito.
+PAREJA = {
+    "/sesame-seed/": "/semillas-de-sesamo/",
+    "/semillas-de-sesamo/": "/sesame-seed/",
+    "/chia-seed/": "/chia-negra/",
+    "/chia-negra/": "/chia-seed/",
+    "/alubia-beans/": "/frijoles-alubia/",
+    "/frijoles-alubia/": "/alubia-beans/",
+    "/black-beans/": "/frijoles-negros/",
+    "/frijoles-negros/": "/black-beans/",
+    "/cranberry-beans/": "/frijoles-de-arandano/",
+    "/frijoles-de-arandano/": "/cranberry-beans/",
+    "/dark-red-kidney-beans/": "/frijoles-rojos-oscuros/",
+    "/frijoles-rojos-oscuros/": "/dark-red-kidney-beans/",
+    "/light-red-kidney-beans/": "/frijoles-rojos-claros/",
+    "/frijoles-rojos-claros/": "/light-red-kidney-beans/",
+    "/green-mung-beans/": "/judias-verdes/",
+    "/judias-verdes/": "/green-mung-beans/",
+    "/adzuki-beans/": "/frijoles-adzuki/",
+    "/frijoles-adzuki/": "/adzuki-beans/",
+    "/chickpeas/": "/garbanzos/",
+    "/garbanzos/": "/chickpeas/",
+    "/popping-corn/": "/maiz-popping/",
+    "/maiz-popping/": "/popping-corn/",
+    "/copia-de-nueces-1/": "/copia-de-walnuts/",
+    "/copia-de-walnuts/": "/copia-de-nueces-1/",
+    "/copia-de-almendras/": "/copia-de-almonds/",
+    "/copia-de-almonds/": "/copia-de-almendras/",
+    "/chia-oil/": "/aceitedechia/",
+    "/aceitedechia/": "/chia-oil/",
+    "/chia-flour/": "/harina-de-chia/",
+    "/harina-de-chia/": "/chia-flour/",
+    "/alubia-beans-more-info/": "/frijoles-alubia-mas/",
+    "/frijoles-alubia-mas/": "/alubia-beans-more-info/",
+    "/green-mung-beans-more-info/": "/judias-verdes-mas/",
+    "/judias-verdes-mas/": "/green-mung-beans-more-info/",
+    "/popping-corn-read-more/": "/popping-mas/",
+    "/popping-mas/": "/popping-corn-read-more/",
+}
+
+# La foto que se ve cuando alguien pega el link en WhatsApp, LinkedIn o
+# Telegram. Es la misma del hero de la portada.
+OG_DEFECTO = "155561_82649fcbe34c471c9ba520ea0dfcff55"
+
+# Las paginas que se generan, en el orden en que se escriben: de aca sale el
+# sitemap.xml. Lo llena write().
+PAGINAS = []
+
 NAV = {
     "en": [("Home", U["home"], "home"), ("Company", U["company"], "company"),
            ("Products", U["products"], "products"), ("Distribution", U["dist"], "dist"),
            ("Contact us", U["contact"], "contact")],
-    "es": [("Inicio", U["home_es"], "home"), ("Compañia", U["company_es"], "company"),
+    "es": [("Inicio", U["home_es"], "home"), ("Compañía", U["company_es"], "company"),
            ("Productos", U["products_es"], "products"), ("Distribución", U["dist_es"], "dist"),
            ("Contáctanos", U["contact_es"], "contact")],
 }
@@ -111,8 +171,8 @@ def footer(lang):
                  ("Local Distribution", U["dist"]), ("Contact us", U["contact"])]
         addrs = ADDR_EN
     else:
-        heads = ("Locaciones", "Compañia", "Contacto")
-        links = [("Inicio", U["home_es"]), ("Compañia", U["company_es"]), ("Productos", U["products_es"]),
+        heads = ("Ubicaciones", "Compañía", "Contacto")
+        links = [("Inicio", U["home_es"]), ("Compañía", U["company_es"]), ("Productos", U["products_es"]),
                  ("Distribución Local", U["dist_es"]), ("Contáctanos", U["contact_es"])]
         addrs = ADDR_ES
     locs = "\n".join(
@@ -156,7 +216,23 @@ def contact_block(title, *, gray_title=False, gray_bg=False, btn="Send email",
 </section>'''
 
 
-def page(title, body, lang="en", desc=""):
+def page(title, body, lang="en", desc="", url=None, alt=None, og=None):
+    """Arma la pagina completa.
+
+    `url` es la ruta propia (para el canonical y el sitemap) y `alt` la de la
+    misma pagina en el otro idioma: con las dos, Google entiende que ingles y
+    espanol son la MISMA pagina en dos idiomas y no las trata como copias.
+    """
+    can = SITIO + (url or "/")
+    alternos = ""
+    if url and alt:
+        en_url, es_url = (url, alt) if lang == "en" else (alt, url)
+        alternos = (
+            f'\n<link rel="alternate" hreflang="en" href="{SITIO}{en_url}">'
+            f'\n<link rel="alternate" hreflang="es" href="{SITIO}{es_url}">'
+            f'\n<link rel="alternate" hreflang="x-default" href="{SITIO}{en_url}">')
+    foto = SITIO + I(og or OG_DEFECTO)
+    locale = "en_US" if lang == "en" else "es_ES"
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -164,6 +240,17 @@ def page(title, body, lang="en", desc=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="{can}">{alternos}
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andes Harvest">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{can}">
+<meta property="og:image" content="{foto}">
+<meta property="og:locale" content="{locale}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/style.css">
 </head>
@@ -182,7 +269,58 @@ def write(path, html):
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "index.html"), "w") as f:
         f.write(html)
+    if path not in PAGINAS:
+        PAGINAS.append(path)
     print("✓", path)
+
+
+def escribir_iconos():
+    """El icono de la pestana del navegador, recortado del propio logotipo.
+
+    Es la "A" de HARVEST con la semilla adentro: es lo unico del logo que se
+    lee a 32 pixeles. Se genera aca para que no quede como un archivo suelto
+    que nadie sabe de donde salio. Si falta Pillow no pasa nada: los archivos
+    ya estan en public/ y se dejan como estan.
+    """
+    destino = os.path.join(PUB, "favicon.png")
+    try:
+        from PIL import Image
+    except ImportError:
+        print("· sin Pillow: dejo el favicon como está")
+        return
+    origen = os.path.join(PUB, I(LOGO).lstrip("/"))
+    logo = Image.open(origen).convert("RGB")
+    # La "A" con la semilla, en proporciones del logotipo y no en pixeles:
+    # el archivo se puede reescalar y el recorte sigue cayendo en el mismo sitio.
+    lw, lh = logo.size
+    a = logo.crop((int(lw * 0.5363), int(lh * 0.1540),
+                   int(lw * 0.6238), int(lh * 0.7986)))
+    ancho, alto = a.size
+    lado = int(alto * 1.16)                        # aire alrededor
+    cuadro = Image.new("RGB", (lado, lado), "white")
+    cuadro.paste(a, ((lado - ancho) // 2, (lado - alto) // 2))
+    cuadro.resize((64, 64), Image.LANCZOS).save(destino)
+    cuadro.resize((180, 180), Image.LANCZOS).save(
+        os.path.join(PUB, "apple-touch-icon.png"))
+    print("✓ favicon.png y apple-touch-icon.png")
+
+
+def escribir_sitemap():
+    """El mapa que lee Google, mas el robots.txt que se lo indica.
+
+    Sin esto Google tiene que descubrir las paginas a puro enlace, y las
+    nuevas tardan semanas en aparecer.
+    """
+    urls = "\n".join(
+        f"  <url><loc>{SITIO}{u}</loc><changefreq>monthly</changefreq></url>"
+        for u in PAGINAS)
+    with open(os.path.join(PUB, "sitemap.xml"), "w") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + urls + "\n</urlset>\n")
+    with open(os.path.join(PUB, "robots.txt"), "w") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % SITIO)
+    print("✓ sitemap.xml (%d páginas) y robots.txt" % len(PAGINAS))
 
 
 # ---------------------------------------------------------------- HOME
@@ -195,17 +333,17 @@ def build_home(lang):
     cards = [
         {"imgs": [(I("4b65beb02c9e"), 215)],
          "title": "Seeds, Grains<br>and Pulses" if en else "Semillas, granos y legumbres",
-         "body": "Sesame seed / Chia seed /Alubia Beans/ Dark Red Kidney Beans/ Green Mung Beans/Black Beans/Light Red Kidney Beans/Cranberry Beans/Chickpeas/Popping Corn.",
+         "body": "Sesame seed / Chia seed / Alubia beans / Dark red kidney beans / Green mung beans / Black beans / Light red kidney beans / Cranberry beans / Chickpeas / Popping corn.",
          "link": "Read More &gt;" if en else "Leer más &gt;"},
         {"imgs": [(I("7c2ff45b6e17"), 137), (I("06f62081c40d"), 137)],
          "title": "Fruits<br>&amp; Nuts" if en else "Frutos<br>Secos",
-         "body": ("Inshell Wallnuts: Varieties Serr and Chandler/ Shelled Wallnuts: Hand Cracked/Machine Cracked. Almond Kernels."
-                  if en else "Nuez con Cáscara, Nuez (mitades, cuartos y cuartillos) , Almendras."),
+         "body": ("Inshell Walnuts: varieties Serr and Chandler / Shelled Walnuts: hand cracked, machine cracked / Almond kernels."
+                  if en else "Nuez con cáscara, nuez (mitades, cuartos y cuartillos), almendras."),
          "link": "Read more &gt;" if en else "Leer más &gt;"},
         {"imgs": [(I("931631d3977e"), 183)],
          "title": "Oils<br>&amp; Flours" if en else "Aceites<br>&amp; Harinas",
-         "body": ("Toasted sesame seed oil/Sesame seed oil /<br>Chia seed flour/Sesame seed flour/"
-                  if en else "Aceite de Sésamo Tostado, Aceite de Chía, Harina de Garbanzo, Harina de Linaza, Harina de Chia."),
+         "body": ("Toasted sesame seed oil / Sesame seed oil /<br>Chia seed flour / Sesame seed flour."
+                  if en else "Aceite de sésamo tostado, aceite de chía, harina de garbanzo, harina de linaza, harina de chía."),
          "link": "Read More &gt;" if en else "Leer más &gt;"},
     ]
     products_url = U["products"] if en else U["products_es"]
@@ -284,9 +422,21 @@ def build_home(lang):
 </section>
 {contact}
 {footer(lang)}'''
-    title = "Home 2.0 | andesharvest" if en else "Inicio 2.0 | andesharvest"
+    # Titulos y descripciones de verdad. Los que traia el sitio eran los
+    # nombres internos de Wix ("Home 2.0", "Products 2.0"): eso es lo que
+    # Google le muestra al cliente en el buscador.
+    title = ("Andes Harvest — Exporters of seeds, grains, nuts and pulses" if en
+             else "Andes Harvest — Exportadores de semillas, granos, nueces y legumbres")
+    desc = ("Growers, processors and exporters of sesame and chia seed, beans, "
+            "chickpeas, popping corn, walnuts, almonds, oils and flours. Chile, "
+            "Bolivia and Argentina." if en else
+            "Agricultores, procesadores y exportadores de sésamo y chía, frijoles, "
+            "garbanzos, maíz popping, nueces, almendras, aceites y harinas. Chile, "
+            "Bolivia y Argentina.")
     write(U["home"] if en else U["home_es"],
-          page(title, body, lang, "Growers, processors and exporters of seeds, grains, fruits, nuts and pulses"))
+          page(title, body, lang, desc,
+               url=U["home"] if en else U["home_es"],
+               alt=U["home_es"] if en else U["home"]))
 
 
 # ---------------------------------------------------------------- COMPANY
@@ -339,7 +489,7 @@ def build_company(lang):
     body = f'''{header(lang, "company", U["company"], U["company_es"])}
 <section class="photo-hero" style="height:356px">
   <img src="{I("b82c0dd65ba5")}" alt="">
-  <div class="caption">{"Company" if en else "Compañia"}</div>
+  <div class="caption">{"Company" if en else "Compañía"}</div>
 </section>
 <section class="company-icons">
   <div class="container">
@@ -356,8 +506,17 @@ def build_company(lang):
 </section>
 {contact}
 {footer(lang)}'''
-    title = "Company 2.0 | andesharvest" if en else "Compañia 2.0 | andesharvest"
-    write(U["company"] if en else U["company_es"], page(title, body, lang))
+    title = f"Company | {MARCA}" if en else f"Compañía | {MARCA}"
+    desc = ("Andes Harvest runs a strict agricultural programme with two goals: "
+            "a stable supply and good product quality for our agro-industrial "
+            "process." if en else
+            "Andes Harvest lleva a cabo un estricto programa agrícola con dos "
+            "objetivos: la estabilidad en el suministro y la calidad del producto "
+            "que alimenta nuestro proceso agroindustrial.")
+    write(U["company"] if en else U["company_es"],
+          page(title, body, lang, desc,
+               url=U["company"] if en else U["company_es"],
+               alt=U["company_es"] if en else U["company"]))
 
 
 # ---------------------------------------------------------------- PRODUCTS (listado)
@@ -426,13 +585,22 @@ def build_products(lang):
 </section>
 {contact}
 {footer(lang)}'''
-    title = "Products 2.0 | andesharvest" if en else "Productos 2.0 | andesharvest"
-    write(U["products"] if en else U["products_es"], page(title, body, lang))
+    title = f"Products | {MARCA}" if en else f"Productos | {MARCA}"
+    desc = ("Sesame and chia seed, alubia, black, kidney, mung, cranberry and "
+            "adzuki beans, chickpeas, popping corn, walnuts, almonds, seed oils "
+            "and flours." if en else
+            "Semillas de sésamo y chía, frijoles alubia, negros, rojos, mung, de "
+            "arándano y adzuki, garbanzos, maíz popping, nueces, almendras, "
+            "aceites y harinas.")
+    write(U["products"] if en else U["products_es"],
+          page(title, body, lang, desc,
+               url=U["products"] if en else U["products_es"],
+               alt=U["products_es"] if en else U["products"]))
 
 
 # ---------------------------------------------------------------- DISTRIBUTION
 DIST_COLS_EN = [
-    ("Seeds &amp; Grains", ["thumb-seeds-pair.png"],
+    ("Seeds &amp; Grains", ["thumb-seeds-pair.jpg"],
      ["Sesame seed", "Unhulled sesame seed", "Linseed", "Chia seed", "Quinoa", "Blue Poppy Seed",
       "Sunflower Seed", "Pumpkin seed", "Millet", "Popcorn", "Black Sesame Seed"]),
     ("Beans", ["thumb-beans.png"],
@@ -445,7 +613,7 @@ DIST_COLS_EN = [
      ["Chickpea flour", "Linseed flour", "Chia flour"]),
 ]
 DIST_COLS_ES = [
-    ("Semillas y Granos", ["thumb-seeds-pair.png"],
+    ("Semillas y Granos", ["thumb-seeds-pair.jpg"],
      ["Sésamo integral", "Sésamo pelado", "Linaza", "Chía", "Quinua", "Amapola", "Maravilla",
       "Calabaza", "Mijo", "Maíz Curagua"]),
     ("Porotos", ["thumb-beans.png"],
@@ -496,8 +664,14 @@ def build_dist(lang):
 </section>
 {contact}
 {footer(lang)}'''
-    title = "Distribution 2.0 | andesharvest" if en else "Distribución 2.0 | andesharvest"
-    write(U["dist"] if en else U["dist_es"], page(title, body, lang))
+    title = f"Local distribution | {MARCA}" if en else f"Distribución local | {MARCA}"
+    desc = ("How Andes Harvest distributes its products in the local market."
+            if en else
+            "Cómo Andes Harvest distribuye sus productos en el mercado local.")
+    write(U["dist"] if en else U["dist_es"],
+          page(title, body, lang, desc,
+               url=U["dist"] if en else U["dist_es"],
+               alt=U["dist_es"] if en else U["dist"]))
 
 
 # ---------------------------------------------------------------- CONTACT
@@ -506,7 +680,7 @@ def build_contact(lang):
     # La página de contacto ES del sitio original usa el nav EN y el hero EN;
     # solo cambian el footer y el idioma activo del selector.
     contact = contact_block(
-        "¿Do you want to know more about our service and products? Contact us",
+        "Do you want to know more about our service and products? Contact us",
         gray_title=True, btn="Send", success="¡Bien! Mensaje recibido", msg_ph="message",
         form=en)
     body = f'''{header("en", "contact", U["contact"], U["contact_es"]) if en else header_contact_es()}
@@ -516,8 +690,15 @@ def build_contact(lang):
 </section>
 {contact}
 {footer(lang)}'''
-    title = "Contact us 2.0 | andesharvest" if en else "Contacto 2.0 | andesharvest"
-    write(U["contact"] if en else U["contact_es"], page(title, body, lang))
+    title = f"Contact us | {MARCA}" if en else f"Contacto | {MARCA}"
+    desc = ("Offices in Santiago (Chile), Santa Cruz de la Sierra (Bolivia) and "
+            "Salta (Argentina). Write to sales@andesharvest.com." if en else
+            "Oficinas en Santiago (Chile), Santa Cruz de la Sierra (Bolivia) y "
+            "Salta (Argentina). Escríbenos a sales@andesharvest.com.")
+    write(U["contact"] if en else U["contact_es"],
+          page(title, body, lang, desc,
+               url=U["contact"] if en else U["contact_es"],
+               alt=U["contact_es"] if en else U["contact"]))
 
 
 def header_contact_es():
@@ -591,7 +772,25 @@ def build_product(p):
   </main>
 </div>
 {footer(lang)}'''
-    write("/" + p["slug"] + "/", page(p["title"], body, lang))
+    # La descripcion que ve el cliente en Google sale del propio texto de la
+    # ficha: el primer parrafo, recortado. Es lo que dice la pagina, no un
+    # invento.
+    primer = ""
+    for sec in p.get("sections", []):
+        for par in sec.get("paras", []):
+            limpio = re.sub(r"<[^>]+>", "", par).strip()
+            if len(limpio) > 40:
+                primer = limpio
+                break
+        if primer:
+            break
+    if len(primer) > 155:
+        corte = primer[:155].rsplit(" ", 1)[0]
+        primer = corte + "…"
+    write("/" + p["slug"] + "/",
+          page(f'{p["title"]} | {MARCA}', body, lang, primer,
+               url="/" + p["slug"] + "/",
+               alt=PAREJA.get(p["slug"])))
 
 
 
@@ -688,11 +887,14 @@ def build_register(lang):
 {footer(lang)}
 <script src="/assets/js/register.js"></script>'''
 
-    title = ("Customer registration | andesharvest" if en
-             else "Registro de clientes | andesharvest")
+    title = (f"Customer registration | {MARCA}" if en
+             else f"Registro de clientes | {MARCA}")
     desc = ("Send us your company details so we can keep our records up to date."
             if en else "Envíanos los datos de tu empresa para mantener nuestros registros al día.")
-    write(U["register"] if en else U["register_es"], page(title, body, lang, desc))
+    write(U["register"] if en else U["register_es"],
+          page(title, body, lang, desc,
+               url=U["register"] if en else U["register_es"],
+               alt=U["register_es"] if en else U["register"]))
 
 
 # ---------------------------------------------------------------- main
@@ -705,4 +907,6 @@ if __name__ == "__main__":
         build_contact(lang)
         build_register(lang)
     build_product_pages()
+    escribir_iconos()
+    escribir_sitemap()
     print("Listo.")
