@@ -890,8 +890,7 @@
    {
     "heading": "General Description",
     "paras": [
-     "Almonds (Prunus dulcis,",
-     "Prunus amygdalus) is a species of a native tree from Iran and surrounding countries. During the ancient times it got spread over different parts all over the world and nowadays cultivated in many different places."
+     "Almonds (Prunus dulcis, syn. Prunus amygdalus) is a species of a native tree from Iran and surrounding countries. During the ancient times it got spread over different parts all over the world and nowadays cultivated in many different places."
     ],
     "imgs": []
    },
@@ -929,14 +928,7 @@
     ]
    }
   ],
-  "links": [
-   {
-    "text": "syn.",
-    "href": "https://en.wikipedia.org/wiki/Synonym_(taxonomy)#Botany",
-    "green": false,
-    "y": 334
-   }
-  ],
+  "links": [],
   "side_title": "Almonds",
   "side_btns": [
    {

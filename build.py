@@ -333,7 +333,12 @@ def build_home(lang):
     cards = [
         {"imgs": [(I("4b65beb02c9e"), 215)],
          "title": "Seeds, Grains<br>and Pulses" if en else "Semillas, granos y legumbres",
-         "body": "Sesame seed / Chia seed / Alubia beans / Dark red kidney beans / Green mung beans / Black beans / Light red kidney beans / Cranberry beans / Chickpeas / Popping corn.",
+         # La version en espanol listaba los productos en INGLES: era la unica
+         # de las tres tarjetas sin traducir. Los nombres son los mismos que
+         # llevan las fichas de producto.
+         "body": ("Sesame seed / Chia seed / Alubia beans / Dark red kidney beans / Green mung beans / Black beans / Light red kidney beans / Cranberry beans / Chickpeas / Popping corn."
+                  if en else
+                  "Semillas de sésamo / Semillas de chía / Frijoles alubia / Frijoles rojos oscuros / Judías verdes (mung) / Frijoles negros / Frijoles rojos claros / Frijoles de arándano / Garbanzos / Maíz popping."),
          "link": "Read More &gt;" if en else "Leer más &gt;"},
         {"imgs": [(I("7c2ff45b6e17"), 137), (I("06f62081c40d"), 137)],
          "title": "Fruits<br>&amp; Nuts" if en else "Frutos<br>Secos",

@@ -276,3 +276,25 @@ a { color: inherit; }
   .band-why .cols { gap: 36px; }
   .page-tail { height: 120px; }
 }
+
+/* Pantallas de celular. Ricardo, 10-09-2026, sobre una captura del sitio en
+   el telefono: el logotipo salia cortado ("ANDESHARVE") y el titulo de la
+   portada quedaba encima de la foto, ilegible.
+
+   El logo se cortaba porque tenia alto fijo (46px) con object-fit:cover: al
+   achicarse el ancho por max-width, recortaba de costado y se comia la "T".
+   Y las dos portadas usan la foto como fondo absoluto, que en pantalla ancha
+   deja el texto a la izquierda y en una angosta se le pone debajo.
+   En pantallas chicas la foto deja de ser fondo y pasa a ser una imagen
+   normal arriba del texto. En computador no cambia nada. */
+@media (max-width: 700px) {
+  .logo img { height: auto; object-fit: contain; max-width: 78vw; }
+
+  .hero, .products-hero { display: flex; flex-direction: column; }
+  .hero .hero-bg, .products-hero .hero-bg {
+    position: static; width: 100%; height: 200px; object-position: right center;
+  }
+  .hero .hero-inner, .products-hero .hero-inner { padding-top: 24px; }
+  .products-hero h1 { font-size: 32px; }
+  .products-hero p { margin-top: 14px; }
+}
